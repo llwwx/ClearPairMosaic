@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "pixels": 6,
+    "joint_valid": 1,
+    "joint_fraction": 0.16666666666666666,
+    "first_only": 2,
+    "second_only": 2
+  },
+  "details": {
+    "transition_counts": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "joint_valid_mask": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  }
+}
