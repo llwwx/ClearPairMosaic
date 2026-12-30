@@ -12,6 +12,24 @@
 
 </div>
 
+## 一分钟上手 · 整图合格，某个区域却完全不可用
+
+影像对保留 6 个像元中的 2 个，达到全图最低比例 0.3。再设置 `"zones":"zones.csv"` 和 `"min_zone_fraction":0.5`，即可发现第二行没有任何双时相都有效的像元。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python clearpairmosaic.py examples/zone_coverage.json --json
+```
+
+[完整输入](examples/zone_coverage.json) · [完整报告](examples/zone_coverage.report.json) · 退出码 `1` · `details.zones[1]`
+
+```json
+{"zone": 2, "pixels": 3, "joint_valid": 0, "joint_fraction": 0.0, "pass": false}
+```
+
+提供与两张掩码对齐的[区域栅格](examples/zones.csv)，整数区域 ID 取 1 至 2147483647。0 只跳过分区检查，仍计入全图分母。相同正 ID 汇总后逐区检查，阈值含边界，默认沿用 `min_joint_fraction`。至少需要一个正 ID。工具检查 CSV 形状，地理配准由调用方保证。
+
 ## 为什么用 ClearPairMosaic
 
 - 单期晴空比例看似充足。

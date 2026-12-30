@@ -1,0 +1,7 @@
+{
+  "first": "a.csv",
+  "second": "b.csv",
+  "min_joint_fraction": 0.3,
+  "zones": "zones.csv",
+  "min_zone_fraction": 0.5
+}

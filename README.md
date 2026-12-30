@@ -12,6 +12,24 @@
 
 </div>
 
+## One minute · A usable image pair can miss an entire zone
+
+The pair retains 2 of 6 pixels and clears a global minimum of 0.3. Set `"zones":"zones.csv"` and `"min_zone_fraction":0.5`. The second row has no jointly valid pixels.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python clearpairmosaic.py examples/zone_coverage.json --json
+```
+
+[Input](examples/zone_coverage.json) · [Full report](examples/zone_coverage.report.json) · Exit `1` · `details.zones[1]`
+
+```json
+{"zone": 2, "pixels": 3, "joint_valid": 0, "joint_fraction": 0.0, "pass": false}
+```
+
+Supply a co-registered [zone grid](examples/zones.csv) with integer IDs 1 to 2147483647. Zero skips the local test but stays in the global denominator. Each positive ID pools all its cells and must meet the inclusive threshold, which defaults to `min_joint_fraction`. A zone grid needs at least one positive ID. CSV dimensions are checked, geographic alignment remains the caller’s responsibility.
+
 ## Why ClearPairMosaic?
 
 - Each date looks clear in isolation.

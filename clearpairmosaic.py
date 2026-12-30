@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Quantify overlap of usable pixels and asymmetric mask losses."""
 
 from __future__ import annotations
 
@@ -51,21 +51,55 @@ PROJECT = "ClearPairMosaic"
 TAGLINE = "Quantify overlap of usable pixels and asymmetric mask losses."
 
 
+def _zone_summary(zones, joint, threshold):
+    if len(zones) != len(joint) or len(zones[0]) != len(joint[0]):
+        raise ValueError("zone grid shape")
+    if not 0 <= threshold <= 1:
+        raise ValueError("invalid min_zone_fraction")
+    counts = {}
+    for row, valid in zip(zones, joint, strict=True):
+        for key, ok in zip(row, valid, strict=True):
+            if not key:
+                continue
+            values = counts.setdefault(key, [0, 0])
+            values[0] += 1
+            values[1] += ok
+    if not counts:
+        raise ValueError("zone grid has no positive IDs")
+    return [
+        {
+            "zone": k,
+            "pixels": n,
+            "joint_valid": both,
+            "joint_fraction": both / n,
+            "pass": both / n >= threshold,
+        }
+        for k, (n, both) in sorted(counts.items())
+    ]
+
+
 def analyze(data, base_dir):
     import csv
 
     def read(k):
-        p = (base_dir / data[k]).resolve()
+        path = data[k]
+        if not isinstance(path, str) or not path or Path(path).is_absolute():
+            raise ValueError("expected a relative grid path")
+        p = (base_dir / path).resolve()
         if not p.is_relative_to(base_dir.resolve()) or p.stat().st_size > 10_000_000:
             raise ValueError("path/size")
-        with p.open(newline="", encoding="utf8") as f:
-            a = [[int(v) for v in r] for r in csv.reader(f)]
+        try:
+            with p.open(newline="", encoding="utf-8-sig") as f:
+                a = [[int(v) for v in r] for r in csv.reader(f, strict=True)]
+        except csv.Error as exc:
+            raise ValueError(f"invalid CSV for {k}") from exc
+        maximum = 2**31 - 1 if k == "zones" else 2
         if (
             not a
             or not a[0]
-            or any(len(r) != len(a[0]) or any(v not in (0, 1, 2) for v in r) for r in a)
+            or any(len(r) != len(a[0]) or any(not 0 <= v <= maximum for v in r) for r in a)
         ):
-            raise ValueError("invalid mask")
+            raise ValueError(f"invalid grid for {k}")
         return a
 
     a, b = read("first"), read("second")
@@ -84,7 +118,7 @@ def analyze(data, base_dir):
     both = counts[0][0]
     first = sum(counts[0])
     second = sum(r[0] for r in counts)
-    return report(
+    result = report(
         both / total >= cap,
         {
             "pixels": total,
@@ -95,6 +129,16 @@ def analyze(data, base_dir):
         },
         {"transition_counts": counts, "joint_valid_mask": joint},
     )
+
+    if "zones" in data:
+        zones = _zone_summary(read("zones"), joint, num(data.get("min_zone_fraction", cap)))
+        failed = sum(not row["pass"] for row in zones)
+        result["summary"]["failed_zones"] = failed
+        result["details"]["zones"] = zones
+        result["ok"] = result["ok"] and not failed
+    elif "min_zone_fraction" in data:
+        raise ValueError("min_zone_fraction requires zones")
+    return result
 
 
 def main(argv=None):
@@ -113,7 +157,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:
