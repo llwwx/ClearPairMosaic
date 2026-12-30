@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
 <title id="title">Two date masks leave two valid pixels in zone 1 and none in zone 2</title>
-<desc id="desc">An input cell is usable when its code is ¤0¤. The output mask uses ¤1¤ to mark joint validity. The bottom row is zone 2, where none of the cells pass both dates.</desc>
+<desc id="desc">An input cell is usable when its code is 0. The output mask uses 1 to mark joint validity. The bottom row is zone 2, where none of the cells pass both dates.</desc>
 <rect x="0" y="0" width="960" height="352" rx="0" fill="#eef5fb"/>
 <text x="43" y="50" font-size="29" fill="#102d48" font-weight="700">Pair the same cell across dates</text>
 <path d="M44 74L912 74" fill="none" stroke="#1d5c77" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.25"/>
