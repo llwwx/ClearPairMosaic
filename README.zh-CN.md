@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="ClearPairMosaic · 双时相云/无效像元掩膜交集及转移矩阵" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="ClearPairMosaic · 两次采集共同有效的像元都在区域 1，区域 2 一个也没有" width="100%">
 
-**双时相云/无效像元掩膜交集及转移矩阵**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**逐区核对双时相卫星影像的共同有效像元，发现全图达标却局部完全缺失的区域。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/ClearPairMosaic/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+制作变化图需要**同一地面位置两次都可用**。一个清晰区域可以抬高全图覆盖率，另一区域却可能完全没有可比较的像元。
 
 ## 一分钟上手 · 整图合格，某个区域却完全不可用
 
@@ -30,13 +30,17 @@ python clearpairmosaic.py examples/zone_coverage.json --json
 
 提供与两张掩码对齐的[区域栅格](examples/zones.csv)，整数区域 ID 取 1 至 2147483647。0 只跳过分区检查，仍计入全图分母。相同正 ID 汇总后逐区检查，阈值含边界，默认沿用 `min_joint_fraction`。至少需要一个正 ID。工具检查 CSV 形状，地理配准由调用方保证。
 
+<img src="assets/demo.zh-CN.svg" alt="zone_coverage.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 ClearPairMosaic
 
 - 单期晴空比例看似充足。
 - 两期云区错位。
 - 无数据像元使可比较区域变小。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · joint_fraction" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="两次采集共同有效的像元都在区域 1，区域 2 一个也没有" width="100%">
+
+输入代码 `0` 表示可用，输出掩膜用 `1` 标记共同有效。下排为区域 2，没有一个像元在两个时相都有效。
 
 ## 快速开始
 
@@ -53,8 +57,6 @@ clearpairmosaic examples/clean.json --json
 ```bash
 clearpairmosaic examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="ClearPairMosaic 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -143,6 +145,8 @@ clearpairmosaic [-h] [--version] [--json] input
 请先对输入进行配准。形状一致并不能证明位置对齐。工具不做地理定位或云检测，结果仅覆盖所给网格，不向未观测区域外推。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

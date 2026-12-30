@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ClearPairMosaic · Quantify overlap of usable pixels and asymmetric mask losses." width="100%">
+<img src="assets/banner.svg" alt="ClearPairMosaic · Two date masks leave two valid pixels in zone 1 and none in zone 2" width="100%">
 
-**Quantify overlap of usable pixels and asymmetric mask losses.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Find areas with no usable before-and-after pixels even when a satellite image pair passes globally.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/ClearPairMosaic/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A change map needs **the same ground visible twice**. One clear region can raise the whole-scene score while another region has nothing left to compare.
 
 ## One minute · A usable image pair can miss an entire zone
 
@@ -30,13 +30,17 @@ python clearpairmosaic.py examples/zone_coverage.json --json
 
 Supply a co-registered [zone grid](examples/zones.csv) with integer IDs 1 to 2147483647. Zero skips the local test but stays in the global denominator. Each positive ID pools all its cells and must meet the inclusive threshold, which defaults to `min_joint_fraction`. A zone grid needs at least one positive ID. CSV dimensions are checked, geographic alignment remains the caller’s responsibility.
 
+<img src="assets/demo.svg" alt="zone_coverage.json · ClearPairMosaic terminal output and exit 1" width="100%">
+
 ## Why ClearPairMosaic?
 
 - Each date looks clear in isolation.
 - Clouds move between dates.
 - Nodata removes valid pairs.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · joint_fraction" width="100%">
+<img src="assets/concept.svg" alt="Two date masks leave two valid pixels in zone 1 and none in zone 2" width="100%">
+
+An input cell is usable when its code is `0`. The output mask uses `1` to mark joint validity. The bottom row is zone 2, where none of the cells pass both dates.
 
 ## Quick start
 
@@ -53,8 +57,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 clearpairmosaic examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="ClearPairMosaic terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -143,6 +145,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Co-register the inputs before comparison. Equal shapes alone cannot establish spatial alignment. The tool neither locates pixels geographically nor detects clouds, and the result covers only the supplied grids.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

@@ -1,34 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" xml:lang="en">
-<title>ClearPairMosaic CLI output</title>
-<rect x="0" y="0" width="960" height="364" fill="#0a1426" rx="18" stroke="none"/>
-<text x="29" y="40" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="start">ClearPairMosaic</text>
-<text x="928" y="39" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">Command line  /  sample runs</text>
-<g xml:space="preserve">
-<rect x="22" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
-<circle cx="42" cy="85" r="5" fill="#6de6c4"/>
-<text x="57" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#6de6c4" text-anchor="start">Policy passed</text>
-<text x="449" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">exit 0</text>
-<rect x="22" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="37" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#b9acff" text-anchor="start">$ clearpairmosaic examples/clean.json</text>
-<text x="37" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#6de6c4" text-anchor="start">ClearPairMosaic  |  PASS</text>
-<text x="37" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  pixels                     6</text>
-<text x="37" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  joint_valid                2</text>
-<text x="37" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="14.4" font-weight="500" fill="#eff6ff" text-anchor="start">  joint_fraction             0.3333333333333333</text>
-<text x="37" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  first_only                 1</text>
-<text x="37" y="281" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  second_only                1</text>
-<text x="37" y="305" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
-<rect x="487" y="61" width="451" height="279" fill="#101e32" rx="13" stroke="#304363"/>
-<circle cx="507" cy="85" r="5" fill="#ffbd7d"/>
-<text x="522" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="650" fill="#ffbd7d" text-anchor="start">Review required</text>
-<text x="914" y="91" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="end">exit 1</text>
-<rect x="487" y="107" width="451" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="502" y="136" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="550" fill="#b9acff" text-anchor="start">$ clearpairmosaic examples/flagged.json</text>
-<text x="502" y="161" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#ffbd7d" text-anchor="start">ClearPairMosaic  |  REVIEW</text>
-<text x="502" y="185" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  pixels                     6</text>
-<text x="502" y="209" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  joint_valid                1</text>
-<text x="502" y="233" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="14.1" font-weight="500" fill="#eff6ff" text-anchor="start">  joint_fraction             0.16666666666666666</text>
-<text x="502" y="257" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  first_only                 2</text>
-<text x="502" y="281" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#eff6ff" text-anchor="start">  second_only                2</text>
-<text x="502" y="305" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="15" font-weight="500" fill="#b7c8df" text-anchor="start">  use --json for diagnostic details</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="364" viewBox="0 0 960 364" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">ClearPairMosaic · zone_coverage.json</title>
+<desc id="desc">ClearPairMosaic  |  REVIEW
+  pixels                     6
+  joint_valid                2
+  joint_fraction             0.3333333333333333
+  first_only                 1
+  second_only                1
+  failed_zones               1
+  use --json for diagnostic details
+</desc>
+<rect x="0" y="0" width="960" height="364" rx="0" fill="#eef5fb"/>
+<rect x="0" y="0" width="960" height="63" rx="0" fill="#102d48"/>
+<text x="34" y="40" font-size="20" fill="#eef6ff" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">$ python clearpairmosaic.py examples/zone_coverage.json</text>
+<text x="922" y="41" font-size="17" fill="#f9c683" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.3">EXIT 1</text>
+<g xml:space="preserve" style="white-space:pre">
+<text style="white-space:pre" x="39" y="111" font-size="17.6" fill="#1d5c77" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">ClearPairMosaic  |  REVIEW</text>
+<text style="white-space:pre" x="39" y="139.57" font-size="17.6" fill="#102d48" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  pixels                     6</text>
+<text style="white-space:pre" x="39" y="168.14" font-size="17.6" fill="#102d48" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  joint_valid                2</text>
+<text style="white-space:pre" x="39" y="196.71" font-size="17.6" fill="#102d48" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  joint_fraction             0.3333333333333333</text>
+<text style="white-space:pre" x="39" y="225.29" font-size="17.6" fill="#102d48" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  first_only                 1</text>
+<text style="white-space:pre" x="39" y="253.86" font-size="17.6" fill="#102d48" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  second_only                1</text>
+<text style="white-space:pre" x="39" y="282.43" font-size="17.6" fill="#102d48" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  failed_zones               1</text>
+<text style="white-space:pre" x="39" y="311" font-size="17.6" fill="#102d48" font-weight="500" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">  use --json for diagnostic details</text>
+</g>
+<path d="M553 87L553 336" fill="none" stroke="#1d5c77" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.3" stroke-dasharray="4 6"/>
+<g transform="translate(587 90) rotate(0) scale(1)">
+<text x="0" y="18" font-size="16" fill="#1d5c77" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">JOINT COVERAGE</text>
+<text x="0" y="82" font-size="18" fill="#102d48" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">Zone 1</text>
+<circle cx="138" cy="75" r="14" fill="#1d5c77" stroke="#1d5c77" stroke-width="2"/>
+<circle cx="176" cy="75" r="14" fill="#eef5fb" stroke="#1d5c77" stroke-width="2"/>
+<circle cx="214" cy="75" r="14" fill="#1d5c77" stroke="#1d5c77" stroke-width="2"/>
+<text x="314" y="82" font-size="21" fill="#102d48" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">2/3</text>
+<text x="0" y="177" font-size="18" fill="#102d48" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">Zone 2</text>
+<circle cx="138" cy="170" r="14" fill="#eef5fb" stroke="#1d5c77" stroke-width="2"/>
+<circle cx="176" cy="170" r="14" fill="#eef5fb" stroke="#1d5c77" stroke-width="2"/>
+<circle cx="214" cy="170" r="14" fill="#eef5fb" stroke="#1d5c77" stroke-width="2"/>
+<text x="314" y="177" font-size="21" fill="#102d48" font-weight="700" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">0/3</text>
 </g>
 </svg>
