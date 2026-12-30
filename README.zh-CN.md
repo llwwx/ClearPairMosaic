@@ -58,7 +58,7 @@ clearpairmosaic examples/flagged.json
 
 ## 工作原理
 
-first 和 second 指向已配准的同形 CSV 网格。0 表示有效，1 表示云，2 表示无数据。逐格统计转移并检查共同有效占比是否达到 [0,1] 的 min_joint_fraction。
+逐格比较双时相掩膜。`transition_counts` 的行代表第一期类别，列代表第二期类别。`joint_valid_mask` 中两期都有效的像元标为 1。用这类像元数除以全部网格像元数，与 `min_joint_fraction` 比较。
 
 ## 集成示例
 
@@ -102,7 +102,7 @@ clearpairmosaic examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`first` 和 `second` 指向同形、非空、无表头的矩形 UTF-8 CSV 网格。路径必须为相对路径，解析后仍在输入 JSON 所在目录内。每个文件最多 10,000,000 字节。有效、云、无数据分别编码为 `0`、`1`、`2`，`min_joint_fraction` 取 [0, 1] 内的值。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -140,7 +140,7 @@ clearpairmosaic [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-工具不进行配准或云检测。
+请先对输入进行配准。形状一致并不能证明位置对齐。工具不做地理定位或云检测，结果仅覆盖所给网格，不向未观测区域外推。
 
 ## 开发验证
 

@@ -58,7 +58,7 @@ clearpairmosaic examples/flagged.json
 
 ## How it works
 
-Compare two exported raster masks in ASCII grid form, separate per-date cloud/nodata losses, and calculate joint retention. Includes exact pixel category map.
+Read the two masks cell by cell. In `transition_counts` rows refer to the first date and columns to the second. The map `joint_valid_mask` marks cells valid on both dates with 1. Divide this count by all grid cells to test `min_joint_fraction`.
 
 ## Integration
 
@@ -102,7 +102,7 @@ clearpairmosaic examples/clean.json --json > report.json
 
 ## Input and output
 
-first,second relative CSV files with integer categories 0=valid,1=cloud,2=nodata, rectangular equal shape; min_joint_fraction 0..1.
+Point `first` and `second` to nonempty rectangular UTF-8 CSV grids of equal shape, without headers. Each path must be relative and resolve within the input JSON directory. Each file is limited to 10,000,000 bytes. Encode valid, cloud and nodata as `0`, `1` and `2` respectively, and set `min_joint_fraction` in [0, 1].
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -140,7 +140,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Already co-registered grids required; no geolocation or cloud detection. No extrapolation to unobserved areas.
+Co-register the inputs before comparison. Equal shapes alone cannot establish spatial alignment. The tool neither locates pixels geographically nor detects clouds, and the result covers only the supplied grids.
 
 ## Development
 
